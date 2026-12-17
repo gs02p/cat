@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09121f">
+<meta name="description" content="Browse the GameStop02 PS5 catalogue by genre, local multiplayer and Arabic support.">
+<title>GameStop02 · PS5 Game Catalogue</title>
+<link rel="icon" href="assets/ps5-icon.webp">
+<!--APP-START-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="GameStop02">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="app.js" defer></script>
+<!--APP-END-->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#080f1c;--surface:#121f32;--edge:#28384e;--ink:#f5f8ff;--muted:#abbcd0;--cyan:#57dfff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif}
+[hidden]{display:none!important}body:has(dialog[open]){overflow:hidden}
+button,select,input,.action{font:inherit;color:inherit;border:1px solid var(--edge);background:var(--surface);border-radius:10px}
+button,select,.action{cursor:pointer;font-size:14px;font-weight:600;min-height:42px;padding:9px 14px}
+button,.action,.line{display:flex;align-items:center;gap:9px}
+a{color:inherit;text-decoration:none}button:hover,.action:hover,select:hover{border-color:var(--cyan)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button[aria-pressed=true]{color:#051624;background:var(--cyan);border-color:var(--cyan)}
+svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.frame{width:min(1380px,93%);margin:auto}
+header{border-bottom:1px solid var(--edge);background:#0b1423}
+header .frame{display:flex;align-items:center;gap:12px;min-height:82px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;line-height:1}
+.brand img{height:52px;width:52px;border-radius:50%}.brand span span{color:var(--cyan)}
+#searchBox{position:relative;flex:1;max-width:520px;margin:auto}
+#searchBox svg{position:absolute;inset-inline-start:16px;top:14px;color:var(--muted)}
+input{width:100%;padding:11px 15px;padding-inline-start:46px;min-height:46px;background:#080f1c}
+input::placeholder{color:#9caec4}
+#pdf{background:#e9f5ff;color:#0c1b30}
+.hero{position:relative;overflow:hidden;border:1px solid #254564;border-radius:20px;background:linear-gradient(108deg,#11243e 15%,#143666 60%,#075b88);margin-top:26px;display:flex;align-items:center;min-height:224px;padding:34px 4%}
+.hero:before{content:"";inset:0;position:absolute;background:repeating-linear-gradient(115deg,transparent 0 58px,#6bd7ff0d 59px 60px);pointer-events:none}
+.lead{position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:#89e4ff;font-weight:750;font-size:12px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,4.2vw,66px);font-weight:800;letter-spacing:-.05em;line-height:1.15;margin:8px 0 17px}
+.stats{color:#d1e4fa;gap:18px;font-size:15px}.stats b{color:white;font-size:19px;font-weight:700}
+.fan{position:absolute;inset-inline-end:2%;width:43%;height:100%;top:0;display:flex;justify-content:center;align-items:center;isolation:isolate}
+.fan button{width:36%;flex:none;aspect-ratio:1;overflow:hidden;display:block;padding:0;border:2px solid #ffffff55;border-radius:13px;background:#071b2a;box-shadow:0 15px 24px #03102980;transform:rotate(-13deg) translate(13%,10%);transition:translate .2s}
+.fan button:nth-child(2){z-index:1;transform:rotate(-1deg) translateY(1%);width:39%}
+.fan button:last-child{transform:rotate(13deg) translate(-13%,10%)}
+.fan button:hover{translate:0 -8px;z-index:2}
+img{display:block;object-fit:cover;width:100%;height:100%}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:22px 0 16px}
+select{max-width:100%;padding-inline-end:8px}
+#arabic .letter{color:#ffd881;font-weight:800;font-size:17px}
+#arabic[aria-pressed=true] .letter{color:inherit}
+#clear{background:transparent;border-color:transparent;color:var(--cyan)}
+#status{color:var(--muted);margin-inline-start:auto;font-weight:500;font-size:14px}
+section{padding:18px 0 11px;border-top:1px solid var(--edge);margin-bottom:24px}
+h2{display:flex;align-items:center;gap:12px;letter-spacing:-.03em;font-size:clamp(22px,2.1vw,29px);margin:2px 0 18px}
+h2:before{content:"";height:23px;width:4px;background:var(--cyan);border-radius:3px}
+h2 span{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px}
+article{position:relative;min-width:0}
+.game{width:100%;height:100%;display:flex;flex-direction:column;align-items:stretch;background:transparent;border:0;text-align:left;gap:0;padding:0;justify-content:flex-start}
+.art{position:relative;border-radius:12px;background:linear-gradient(120deg,#182f46,#122136);aspect-ratio:1;display:block;overflow:hidden;isolation:isolate}
+.art img{position:absolute;inset:0;transition:transform .22s}
+.art.fitted{background-size:cover;background-position:center}
+.art.fitted img{object-fit:contain;backdrop-filter:blur(16px) brightness(.5)}
+.game:hover img{transform:scale(1.035)}
+.art:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #f7fbff22;border-radius:inherit;pointer-events:none}
+.game:hover .art:after{box-shadow:inset 0 0 0 2px var(--cyan)}
+.gameName{display:block;font-weight:650;font-size:16px;line-height:1.25;margin:11px 0 8px;overflow-wrap:anywhere}
+.flagrow{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tag,.language{padding:3px 7px;line-height:1.38;border-radius:5px;color:#0b182b;font-weight:750;font-size:12px;white-space:nowrap}
+.language{background:#ffdf9d}
+.players{position:absolute;z-index:1;top:8px;left:8px;padding:6px;background:#061a2ef2;color:#86ffdc;border-radius:8px;box-shadow:0 0 0 1px #5fc8b9;display:flex}
+.players svg{fill:currentColor;stroke:none;width:21px}
+.heart{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:36px;min-height:36px;background:#071527e8;border:none;padding:0;border-radius:50%;color:white;z-index:2}
+.heart svg{width:19px}.heart[aria-pressed=true]{background:#0b1d32;color:#ff7997}.heart[aria-pressed=true] svg,#saved[aria-pressed=true] svg{fill:currentColor}
+.heart:hover{background:#234468}
+#empty{text-align:center;padding:54px 0 90px;color:var(--muted)}#empty button{margin:18px auto}
+dialog{background:#122136;border:1px solid #344b69;color:white;width:min(720px,94%);border-radius:20px;padding:0;overflow:auto;max-height:92dvh}
+dialog::backdrop{background:#020813dd;backdrop-filter:blur(5px)}
+#close{position:absolute;inset-inline-end:12px;top:12px;width:38px;min-height:38px;padding:9px;background:#071323e8;z-index:3}
+.detail{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:24px;padding:26px}
+.detail h3{font-size:25px;line-height:1.15;letter-spacing:-.035em;margin:7px 0 14px;margin-inline-end:18px}
+.detail .eyebrow{font-size:11px;padding-inline-end:24px}
+.detail p{font-size:14px;color:#c4d6ec;margin:14px 0}
+#keep{margin-top:20px}
+#top{position:fixed;bottom:20px;right:16px;z-index:4;box-shadow:0 2px 10px #0006;border-radius:50%;width:46px;height:46px;padding:12px}
+footer{border-top:1px solid var(--edge);padding:24px 0 45px;font-size:14px;color:#94aac2}
+footer .line{flex-wrap:wrap;margin-bottom:15px}
+footer a{color:var(--cyan)}
+#totals{margin-bottom:7px;font-weight:600}
+@media(max-width:1150px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero{min-height:195px}.stats{gap:11px;font-size:13px}}
+@media(max-width:950px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:26px 3%;min-height:175px}.stats{flex-wrap:wrap;gap:10px}.stats b{font-size:16px}.brand{font-size:20px}.brand img{width:42px;height:42px}#pdf span{display:none}header .frame{gap:9px}.toolbar{gap:7px}.toolbar button,select{font-size:13px;padding-inline:9px}}
+@media(max-width:740px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 13px}header .frame{flex-wrap:wrap;padding:12px 0}#searchBox{order:4;flex-basis:100%;max-width:none}#saved{margin-left:auto}.hero{min-height:146px;margin-top:16px}.fan{width:40%}.hero h1{max-width:300px;font-size:34px;margin:5px 0 10px}.stats span:last-child{display:none}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar>*{min-width:0}.toolbar button{justify-content:center}.toolbar select{width:100%}.toolbar #clear{grid-column:1}.toolbar #status{grid-column:2}.detail{grid-template-columns:1fr;padding:20px;gap:16px}.detail .art{width:min(180px,50vw);margin:auto}.gameName{font-size:15px}}
+@media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{width:92%}.brand{font-size:19px}.brand img{width:38px;height:38px}.hero h1{font-size:28px;max-width:54vw;line-height:1.05}.hero{padding:19px 14px;border-radius:14px}.eyebrow{font-size:10px}.fan{right:0;width:45%}.fan button{display:none}.fan button:nth-child(2){display:block;width:72%;transform:rotate(8deg);border-radius:9px}.stats{font-size:12px;gap:7px}.stats b{font-size:14px}.tag,.language{font-size:11px;padding:3px 6px}.toolbar{padding:15px 0 11px}.toolbar #clear{justify-content:flex-start;padding-left:0}.action,#saved{font-size:13px;padding:8px 10px}.heart{height:34px;width:34px;min-height:34px}.gameName{font-size:15px}.detail h3{font-size:22px}h2{margin:0 0 14px}.players{top:7px;left:7px}section{margin-bottom:14px}.art{border-radius:9px}}
+@media(max-width:380px){.brand{font-size:17px;gap:5px}.brand img{width:32px;height:32px}header .frame{gap:6px}#saved,.action{gap:5px;padding:7px}.hero h1{font-size:25px}.toolbar button,select{font-size:12px;padding-inline:6px}}
+#locale,.consoles{display:flex;align-items:center;background:#080f1c;padding:3px;gap:2px;border:1px solid var(--edge);border-radius:12px;flex:none}
+#locale button,.consoles a{color:#d9e7fa;background:transparent;display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:8px;border:0;font-weight:650;font-size:14px;padding:5px 11px;white-space:nowrap}
+#locale button[lang=ar]{font-size:16px}
+#locale button:hover,.consoles a:hover{background:#203655}
+#locale button[aria-pressed=true]{color:#fff;background:#254362;box-shadow:inset 0 0 0 1px #5386ac}
+.consoles a{font-size:16px;font-weight:800;padding-inline:16px}
+.consoles a[aria-current=page]{color:#051421;background:var(--cyan)}
+body[data-platform=PS5]{--cyan:#ffce72}
+body[data-platform=PS5] .hero{background:linear-gradient(112deg,#1b1c32 8%,#422d40 60%,#99572e);border-color:#71443f}
+html[dir=rtl] body[data-platform=PS5] .hero{background:linear-gradient(248deg,#1b1c32 8%,#422d40 60%,#99572e)}
+body[data-platform=PS5] .eyebrow,body[data-platform=PS5] #channels a{color:#ffce72}
+body[data-platform=PS5] .stats{color:#fcead2}
+body[data-platform=PS5] #locale button[aria-pressed=true]{background:#513543;box-shadow:inset 0 0 0 1px #b68059}
+#channels a{border:1px solid var(--edge);padding:8px 14px;border-radius:9px;font-weight:700}
+#channels a:hover{border-color:var(--cyan)}
+#searchBox{min-width:0}
+.searchTools{display:contents}
+#installApp{order:9;flex:none;padding-inline:12px;gap:7px;background:var(--cyan);border-color:transparent;color:#051624}
+#installApp:hover{filter:brightness(1.1)}
+#appGuide{width:min(425px,92%);padding:24px;text-align:start}
+#appGuide .appHeader{display:flex;align-items:center;gap:12px}
+#appGuide img{width:52px;height:52px;border-radius:14px}
+#appGuide h2{font-size:21px;margin:0;line-height:1.2}
+#appGuide h2::before{display:none}
+#appGuide .dismiss{margin-inline-start:auto;padding:10px}
+#appGuide .deviceGuide{padding-top:15px;margin-top:17px;border-top:1px solid #425370}
+#appGuide h3{font-size:16px;color:var(--cyan);margin-bottom:5px}
+#appGuide p{line-height:1.55;color:#d4dfed;font-size:15px}
+#appGuide .appNote{font-size:13px;color:var(--muted);margin-top:18px}
+#offlineNotice{font-size:14px;margin-top:12px;color:var(--cyan)}
+footer{padding-bottom:max(45px,env(safe-area-inset-bottom))}
+#top{bottom:max(20px,env(safe-area-inset-bottom))}
+@media(max-width:1280px){#installApp{padding-inline:9px}#installApp svg{display:none}}
+@media(max-width:1100px){
+ header .frame{flex-wrap:wrap;padding:12px 0}
+ #saved{margin-inline-start:auto}
+ .searchTools{display:flex;order:4;gap:8px;flex:1 1 100%;align-items:stretch;min-width:0}
+ .searchTools #searchBox{order:0;flex:1 1 0;max-width:none}
+ #installApp svg{display:block;width:17px}
+}
+@media(max-width:450px){#installApp{font-size:13px}.searchTools{gap:6px}#searchBox input{padding-inline:36px 7px}#searchBox svg{inset-inline-start:10px}}
+@media(max-width:365px){#installApp svg{display:none}}
+@media(display-mode:standalone),(display-mode:fullscreen){#installApp{display:none}}
+@media(max-width:1220px){#saved .caption{display:none}.consoles a{padding-inline:12px}#locale button{padding-inline:8px}}
+.lead{max-width:54%}.stats{flex-wrap:wrap;row-gap:4px}.stats span{white-space:nowrap}
+.brand{white-space:nowrap}
+html[dir=rtl] .hero{background:linear-gradient(252deg,#11243e 15%,#143666 60%,#075b88)}
+html[dir=rtl] :is(h1,h2,.eyebrow){letter-spacing:normal;line-height:1.4}
+html[dir=rtl] :is(.game,h3){text-align:right}
+html[dir=rtl] #top{left:16px;right:auto}
+html[dir=rtl] .detail :is(.eyebrow,p){font-size:16px}
+html[dir=rtl] :is(.language,.tag){font-size:13px}
+html[dir=rtl] .fan{flex-direction:row-reverse}
+html[lang=fr] h1{font-size:clamp(35px,3.9vw,62px)}
+@media(max-width:1040px){header .frame{flex-wrap:wrap;padding:12px 0}#searchBox{order:4;flex-basis:100%;max-width:none}#saved{margin-left:0;margin-inline-start:auto}}
+@media(max-width:800px){.stats span:last-child{display:none}}
+@media(max-width:710px){.consoles{order:2}#locale{order:3;flex:1 auto;min-width:55%;max-width:none}#locale button{flex:1;padding-inline:5px;font-size:13px}.consoles a{padding-inline:10px;font-size:14px}.brand{min-width:52%}header .frame{gap:9px 7px}}
+@media(max-width:365px){.consoles a{padding-inline:7px}#locale button{padding-inline:3px;font-size:12px}#locale button[lang=ar]{font-size:14px}}
+@media(max-width:740px){html[lang=fr] h1{font-size:32px}.toolbar #clear{padding-inline-start:0}.toolbar #status{justify-self:end}#genre{max-width:100%}}
+@media(max-width:540px){.lead{max-width:57%}.fan{inset-inline-end:0;inset-inline-start:auto}.hero h1,html[lang=fr] h1{font-size:clamp(23px,6.8vw,30px)}.stats{column-gap:8px}header .frame{gap:10px 6px}.choose select{width:89px;padding-inline:6px}.action,#saved{gap:5px;padding:7px}#pdf{justify-content:center;width:36px}html[dir=rtl] .toolbar button{gap:6px}#genre{min-width:0}}
+@media(max-width:394px){.brand{font-size:17px;gap:5px}.brand img{width:32px;height:32px}.choose select{width:82px;font-size:12px}}
+@media(max-width:355px){.brand img{display:none}.brand{font-size:16px}.toolbar button{gap:4px;padding-inline:3px}.stats{column-gap:6px}.hero{padding-inline:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-platform="PS5">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+<symbol id="person" viewBox="0 0 28 24"><circle cx="10" cy="7" r="4.3"/><circle cx="20.5" cy="8" r="3.5"/><path d="M1 19c0-4 4-6 9-6s9 2 9 6v2H1zm19.5 2v-2c0-2.2-1-4.2-2.8-5.4 4.7-.8 9.3 1.4 9.3 5.4v2z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20 5a5.5 5.5 0 0 0-8 1 5.5 5.5 0 0 0-8-1c-3 3-2 7 .4 9.3L12 21l7.6-6.7C22 12 23 8 20 5Z"/></symbol>
+</svg>
+<header><div class="frame">
+<a class="brand line" href="./ps5.html" dir="ltr"><img alt="" src="assets/ps5-icon.webp"><span>GameStop<span>02</span></span></a>
+<nav class="consoles" aria-label="PlayStation" dir="ltr"><a data-console="PS4" href="index.html">PS4</a><a data-console="PS5" href="ps5.html">PS5</a></nav>
+<div class="searchTools"><label id="searchBox"><svg><use href="#glass"/></svg><input type="search" placeholder="Search games or series" aria-label="Search games or series" id="search"></label>
+<!--APP-START-->
+<button type="button" id="installApp" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5v18h14v-7M9 18h6M18 2v9m-4-4 4 4 4-4"/></svg><span>Install</span></button>
+<!--APP-END-->
+</div>
+<button id="saved" aria-pressed="false"><svg><use href="#heart"/></svg><span class="caption" data-label="saved"></span><span id="nSaved">0</span></button>
+<a href="ps5.pdf" class="action" id="pdf" aria-label="Download PDF catalogue" title="Download PDF catalogue" download="GameStop02 PS5 Catalogue.pdf"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span>PDF</span></a>
+<div id="locale" role="group" aria-label="Language" dir="ltr"><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button></div>
+</div></header>
+<main class="frame">
+<!--APP-START-->
+<p id="offlineNotice" role="status" hidden></p>
+<dialog id="appGuide" aria-labelledby="appHeading">
+ <div class="appHeader"><img alt="" width="52" height="52" src="assets/app-192.png"><h2 id="appHeading"></h2>
+ <button type="button" id="appClose" class="dismiss" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <div class="deviceGuide" id="appleGuide"><h3>iPhone &amp; iPad · Safari</h3><p></p></div>
+ <div class="deviceGuide" id="androidGuide"><h3>Android · Chrome</h3><p></p></div>
+ <p id="installNote" class="appNote"></p>
+</dialog>
+<!--APP-END-->
+<div class="hero"><div class="lead"><div class="eyebrow"><bdi id="systemName"></bdi></div><h1 data-label="heading">Game Catalogue</h1><div class="stats line" id="stats"></div></div><div class="fan" id="fan"></div></div>
+<div class="toolbar">
+<select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+<select id="disk" aria-label="Disk"><option value="">All disks</option></select>
+<select id="mode" aria-label="Play mode"><option value="">All play modes</option><option value="M">Local multiplayer</option><option value="C">Couch co-op</option><option value="S">Split-screen</option></select>
+<button id="arabic" aria-pressed="false"><span class="letter" lang="ar" aria-hidden="true">ع</span><span data-label="arabicGames">Arabic games</span></button>
+<button id="clear" data-label="clear" hidden>Clear filters</button><output id="status" aria-live="polite"></output>
+</div>
+<noscript><p>Enable JavaScript to browse the games. <a href="ps5.pdf">Open the PDF.</a></p><p lang="fr">Activez JavaScript pour parcourir les jeux. <a href="ps5.pdf">Ouvrir le PDF.</a></p><p lang="ar" dir="rtl">فعّل جافاسكربت لتصفح الألعاب. <a href="ps5.pdf">افتح ملف PDF.</a></p></noscript>
+<div id="library"></div>
+<div id="empty" hidden><p id="emptyMessage"></p><button id="reset" data-label="reset">Show all games</button></div>
+<footer><div id="channels" class="line" hidden></div><p id="totals"></p><p data-label="info"></p><p id="storage"></p></footer>
+</main>
+<button aria-label="Back to top" id="top" hidden><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+<dialog id="modal" aria-labelledby="title"><button aria-label="Close" id="close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button><div class="detail"><div class="art" id="large"></div><div><div class="eyebrow" id="type"></div><h3 id="title"></h3><div class="flagrow" id="flags"></div><p id="play"></p><p id="notes"></p><button id="keep"></button></div></div></dialog>
+<script src="additions.js"></script>
+<script>
+'use strict';
+const {games,colors,batch,channels}={"games":[{"name":"007 First Light","genre":"Action & Adventure","disks":[],"arabic":false,"modes":"","detail":"","key":"82ec7882bd15","aliases":"جيمس بوند فيرست لايت العميل السري"},{"name":"A Plague Tale: Requiem","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"6e1a0c4f92dd","aliases":"أ بليغ تيل حكاية الطاعون"},{"name":"Assassin’s Creed Shadows","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"f262276e70fe","aliases":"أساسنز كريد اساسن كريد أسسنز كريد اسيسن كريد أساسين كريد عقيدة القتلة شادو شادوز الظلال"},{"name":"Avatar: Frontiers of Pandora","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"e392216755b1","aliases":"أفاتار افاتار حدود باندورا"},{"name":"Days Gone Remastered","genre":"Action & Adventure","disks":[],"arabic":false,"modes":"","detail":"","key":"687ef1f787ce","aliases":"ديز غون دايز قون ديز جون أيام مضت"},{"name":"Death Stranding 2: On the Beach","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"ce8ab96dc40f","aliases":"ديث ستراندنج ستراندينغ ستراندينج"},{"name":"Death Stranding Director’s Cut","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"e2213d87558b","aliases":"ديث ستراندنج ستراندينغ ستراندينج"},{"name":"Ghost of Yōtei","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"e5076691e9dc","aliases":"غوست اوف يوتي قوست اوف يوتاي شبح يوتي"},{"name":"God of War Ragnarök","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"16ffefe713d7","aliases":"غود أوف وور جود اوف وار قود اوف وار إله الحرب راغناروك راجناروك راقناروك"},{"name":"Grand Theft Auto VI","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"0a0660409aca","aliases":"جراند ثفت أوتو غراند ثيفت أوتو قراند جراند حرامي السيارات جاتا جي تي اي 5 6 قراند 6 جاتا 6"},{"name":"Hellblade II: Senua’s Saga","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"cfcecd5584e5","aliases":"هيل بليد هيلبليد"},{"name":"Hellblade: Senua’s Sacrifice","genre":"Action & Adventure","disks":[],"arabic":false,"modes":"","detail":"","key":"f41c6afcfdb9","aliases":"هيل بليد هيلبليد"},{"name":"Indiana Jones","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"526a9dad8a95","aliases":"إنديانا جونز"},{"name":"Mafia: The Old Country","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"dbbfd8d1796e","aliases":"مافيا المافيا مافيا البلد القديم"},{"name":"Marvel’s Spider-Man 2","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"a9b59aee2df9","aliases":"مارفل مارفيل سبايدر مان سبايدرمان الرجل العنكبوت"},{"name":"Marvel’s Spider-Man Remastered","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"1d54f5cf6f95","aliases":"مارفل مارفيل سبايدر مان سبايدرمان الرجل العنكبوت"},{"name":"Marvel’s Wolverine","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"f8f08bd27020","aliases":"مارفل مارفيل"},{"name":"Metal Gear Solid Δ: Snake Eater","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"a9e8d5101f67","aliases":"ميتال غير سوليد ميتال جير سوليد ميتل قير"},{"name":"MindsEye","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"1ee2f8688506","aliases":"مايندز آي مايندزاي"},{"name":"Phantom Blade Zero","genre":"Action & Adventure","disks":[],"arabic":false,"modes":"","detail":"","key":"4a6aa0a1abe8","aliases":"فانتوم بليد زيرو فانتوم بليد صفر فانتوم بلايد زيرو الشبح"},{"name":"PRAGMATA","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"1bd779c55d0b","aliases":"براغماتا براجماتا"},{"name":"Red Dead Redemption","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"50d56d28ae6f","aliases":"ريد ديد ريدمبشن ريديمبشن ريدمشن ريدديد ردد"},{"name":"South of Midnight","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"4c7a1fad9c52","aliases":"ساوث اوف ميدنايت جنوب منتصف الليل"},{"name":"Star Wars Jedi: Survivor","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"c2953f078b00","aliases":"ستار وورز حرب النجوم جيداي"},{"name":"Star Wars Outlaws","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"a323cd285dad","aliases":"ستار وورز حرب النجوم"},{"name":"The Legend of Zelda: Ocarina of Time","genre":"Action & Adventure","disks":[],"arabic":true,"modes":"","detail":"","key":"7f59e5c28102","aliases":"زيلدا أسطورة زيلدا أوكارينا الزمن"},{"name":"Avowed","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"da2f6a36ce55","aliases":"أفاود افاود"},{"name":"Black Myth: Wukong","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"c2f925ed6508","aliases":"ووكونغ ووكونج وو كونغ بلاك ميث ووكونغ ووكونج"},{"name":"Clair Obscur: Expedition 33","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"ab952a8a11cc","aliases":"كلير أوبسكير كلير اوبسكور اكسبيديشن البعثة"},{"name":"CONTROL Resonant","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"66b123ac6060","aliases":"كنترول كونترول ريزونانت"},{"name":"Crimson Desert","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"e078647d16d9","aliases":"كريمسون ديزرت الصحراء القرمزية"},{"name":"Cyberpunk 2077","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"6b8cb1ee0cc4","aliases":"سايبربانك سايبر بانك سايبر بنك"},{"name":"Forspoken","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"720884538112","aliases":"فورسبوكن فور سبيكن"},{"name":"Mortal Shell II","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"e5d41b3d534e","aliases":"مورتال شيل"},{"name":"The Blood of Dawnwalker","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"5067b035db99","aliases":"بلود اوف داون ووكر داونووكر"},{"name":"Valor Mortis","genre":"RPG & Soulslike","disks":[],"arabic":true,"modes":"","detail":"","key":"41156aac5ff7","aliases":"فالور مورتيس"},{"name":"Ace Combat 8: Wings of Theve","genre":"Shooter & Flight Combat","disks":[],"arabic":false,"modes":"","detail":"","key":"9346900f03ae","aliases":"إيس كومبات ايس كومبات"},{"name":"Battlefield 6","genre":"Shooter & Flight Combat","disks":[],"arabic":true,"modes":"","detail":"","key":"85f3735f1e18","aliases":"باتلفيلد باتل فيلد ساحة المعركة"},{"name":"Halo: Campaign Evolved","genre":"Shooter & Flight Combat","disks":[],"arabic":true,"modes":"","detail":"","key":"0bf30cc340a3","aliases":"هيلو هالو كامبين ايفولفد"},{"name":"Max Payne 3 (PS5 port)","genre":"Shooter & Flight Combat","disks":[],"arabic":false,"modes":"","detail":"","key":"aae87820e372","aliases":"ماكس باين"},{"name":"Ready or Not","genre":"Shooter & Flight Combat","disks":[],"arabic":false,"modes":"","detail":"","key":"cd0ec3d9235e","aliases":"ريدي اور نوت جاهز أم لا"},{"name":"Saros","genre":"Shooter & Flight Combat","disks":[],"arabic":true,"modes":"","detail":"","key":"9b537ec9f5d1","aliases":"ساروس"},{"name":"Alan Wake 2","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"ecc8422437a6","aliases":"آلان ويك الان ويك"},{"name":"Dead Space","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"9334bd638f07","aliases":"ديد سبيس الفضاء الميت"},{"name":"Dying Light: The Beast","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"f23b9d89af2b","aliases":"داينغ لايت داينج لايت داينق لايت ذا بيست الوحش"},{"name":"Little Nightmares III","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"17e6b1783834","aliases":"ليتل نايتميرز ليتل نايت ميرز كوابيس صغيرة 3"},{"name":"Poppy Playtime: Chapter 1","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"8ec5e4537313","aliases":"بوبي بلاي تايم بوبي بلايتايم"},{"name":"Resident Evil 4","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"996688f2793c","aliases":"ريزدنت إيفل ريزيدنت ايفل رزدنت ايفل ريزدنت ايفيل رزدنت ايفيل الشر المقيم"},{"name":"Resident Evil Requiem","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"867507720a18","aliases":"ريزدنت إيفل ريزيدنت ايفل رزدنت ايفل ريزدنت ايفيل رزدنت ايفيل الشر المقيم ريكويم 9"},{"name":"Silent Hill f","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"176ac249eb3e","aliases":"سايلنت هيل التل الصامت"},{"name":"Silent Hill: Townfall","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"9640204d98e0","aliases":"سايلنت هيل التل الصامت"},{"name":"The Medium","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"98a03f4fa970","aliases":"ذا ميديوم الوسيط"},{"name":"The Sinking City 2","genre":"Horror & Survival","disks":[],"arabic":true,"modes":"","detail":"","key":"da79d1db72bb","aliases":"ذا سينكينغ سيتي المدينة الغارقة"},{"name":"Astro Bot","genre":"Platformer & Puzzle","disks":[],"arabic":true,"modes":"","detail":"","key":"8401d390cb8a","aliases":"أسترو بوت استروبوت"},{"name":"Crash Bandicoot 4: It’s About Time","genre":"Platformer & Puzzle","disks":[],"arabic":true,"modes":"MC","detail":"Pass N. Play · take turns on one controller","key":"a340f0e318b3","aliases":"كراش بانديكوت كراش بنديكوت"},{"name":"Darwin’s Paradox!","genre":"Platformer & Puzzle","disks":[],"arabic":true,"modes":"","detail":"","key":"18ab292c4061","aliases":"داروين بارادوكس مفارقة داروين"},{"name":"Rayman Legends Retold","genre":"Platformer & Puzzle","disks":[],"arabic":true,"modes":"MC","detail":"Up to four local players","key":"ef5fa9ee6169","aliases":"رايمان ريمان"},{"name":"Split Fiction","genre":"Platformer & Puzzle","disks":[],"arabic":true,"modes":"MCS","detail":"Two players required","key":"e3103f27e986","aliases":"سبليت فيكشن سبلت فكشن"},{"name":"SpongeBob SquarePants: Titans of the Tide","genre":"Platformer & Puzzle","disks":[],"arabic":true,"modes":"","detail":"","key":"33eaf2779c06","aliases":"سبونج بوب سبونجبوب سكوير بانتس"},{"name":"Forza Horizon 5","genre":"Racing & Motorsport","disks":[],"arabic":false,"modes":"","detail":"","key":"e6d495f5181a","aliases":"هورايزن هورايزون فورزا هورايزن"},{"name":"Gran Turismo 7","genre":"Racing & Motorsport","disks":[],"arabic":true,"modes":"MS","detail":"Split-screen races","key":"e41089370f9b","aliases":"غران توريزمو جران تورزمو غران توريسمو قران توريزمو"},{"name":"Mario Kart World","genre":"Racing & Motorsport","disks":[],"arabic":false,"modes":"","detail":"","key":"a39e22cd007e","aliases":"ماريو كارت وورلد عالم ماريو كارت"},{"name":"Pinchcliffe Grand Prix: Anniversary Edition","genre":"Racing & Motorsport","disks":[],"arabic":false,"modes":"M","detail":"Up to four local players","key":"8a58c0225d71","aliases":"بينشكليف جراند بريكس"},{"name":"Captain Tsubasa 2: World Fighters","genre":"Sports & Fighting","disks":[],"arabic":true,"modes":"M","detail":"Two players","key":"11618b620e8a","aliases":"كابتن ماجد الكابتن ماجد كابتن تسوباسا"},{"name":"EA Sports FC 2027","genre":"Sports & Fighting","disks":[],"arabic":true,"modes":"M","detail":"Up to four local players","key":"060fdaf50ce9","aliases":"إف سي فيفا اف سي كرة القدم إي إيه سبورتس FC 27 فيفا 27 إف سي 27"},{"name":"TEKKEN 8","genre":"Sports & Fighting","disks":[],"arabic":true,"modes":"M","detail":"Two players","key":"61992f20f15b","aliases":"تيكن تكن"},{"name":"WWE 2K26","genre":"Sports & Fighting","disks":[],"arabic":true,"modes":"M","detail":"Up to four local players","key":"db89ca59b292","aliases":"دبليو دبليو إي مصارعة حرة المصارعة"},{"name":"The Way of the Hunter 2","genre":"Strategy & Simulation","disks":[],"arabic":false,"modes":"","detail":"","key":"260c12bdcc49","aliases":"واي اوف ذا هانتر طريق الصياد"},{"name":"Tropico 6","genre":"Strategy & Simulation","disks":[],"arabic":true,"modes":"","detail":"","key":"8929778ccef5","aliases":"تروبيكو"}],"colors":{},"batch":12,"channels":{"Telegram":"https://t.me/gs02p5cat","WhatsApp":"https://whatsapp.com/channel/0029VbD1AeIBlHpeAwhH6t1m"}};
+const platform='PS5',is5=platform==='PS5';
+const get=id=>document.getElementById(id);
+const field=get('search'),genre=get('genre'),disk=get('disk'),mode=get('mode'),modal=get('modal');
+const words={"genres":{"Action & Adventure":["Action et aventure","أكشن ومغامرات"],"Sports & Fighting":["Sport et combat","رياضة وقتال"],"Horror & Survival":["Horreur et survie","رعب وبقاء"],"RPG & Soulslike":["Jeux de rôle et Souls-like","تقمّص الأدوار وألعاب السولز"],"Shooter & Flight Combat":["Tir et combat aérien","تصويب وقتال جوي"],"Racing & Motorsport":["Courses et sports mécaniques","سباقات ورياضات المحركات"],"Platformer & Puzzle":["Plateformes et réflexion","منصات وألغاز"],"Family & Party":["Famille et jeux de fête","ألعاب عائلية وحفلات"],"Strategy & Simulation":["Stratégie et simulation","استراتيجية ومحاكاة"]},"en":{"heading":"Game Catalogue","locale":"Website language","search":"Search games or series","saved":"Saved","pdf":"Download the catalogue in English (PDF)","genre":"Genre","allGenres":"All genres","disk":"Disk","allDisks":"All disks","mode":"Play mode","allModes":"All play modes","M":"Local multiplayer","C":"Couch co-op","S":"Split-screen","arabicGames":"Arabic games","arabicFilter":"Only games with Arabic support","arabic":"Arabic","clear":"Clear filters","reset":"Show all games","top":"Back to top","close":"Close","save":"Save game","remove":"Remove from saved","view":"View details","empty":"No games match these filters.","noSaved":"Use the heart on a cover to save your games.","storage":"Saved games are kept for this visit only.","games":"games","game":"game","genres":"genres","local":"local multiplayer","info":"The two-player icon marks local multiplayer. Select a game for details. Languages and play modes can vary by edition."},"fr":{"heading":"Catalogue de jeux","locale":"Langue du site","search":"Rechercher un jeu ou une série","saved":"Favoris","pdf":"Télécharger le catalogue en anglais (PDF)","genre":"Genre","allGenres":"Tous les genres","disk":"Disque","allDisks":"Tous les disques","mode":"Mode de jeu","allModes":"Tous les modes","M":"Multijoueur local","C":"Coopération locale","S":"Écran partagé","arabicGames":"Jeux en arabe","arabicFilter":"Afficher uniquement les jeux disponibles en arabe","arabic":"Arabe","clear":"Effacer les filtres","reset":"Afficher tous les jeux","top":"Retour en haut","close":"Fermer","save":"Ajouter aux favoris","remove":"Retirer des favoris","view":"Voir les détails","empty":"Aucun jeu ne correspond à ces filtres.","noSaved":"Touchez le cœur sur une jaquette pour ajouter le jeu à vos favoris.","storage":"Vos favoris seront conservés uniquement pendant cette visite.","games":"jeux","game":"jeu","genres":"genres","local":"en multijoueur local","info":"L’icône à deux joueurs indique le multijoueur local. Sélectionnez un jeu pour en savoir plus. Les langues et les modes de jeu peuvent varier selon l’édition."},"ar":{"heading":"كتالوج الألعاب","locale":"لغة الموقع","search":"ابحث عن لعبة أو سلسلة","saved":"المفضلة","pdf":"تنزيل الكتالوج بالإنجليزية بصيغة PDF","genre":"نوع اللعبة","allGenres":"كل الأنواع","disk":"قرص","allDisks":"كل الأقراص","mode":"نمط اللعب","allModes":"كل أنماط اللعب","M":"لعب جماعي محلي","C":"لعب تعاوني محلي","S":"شاشة منقسمة","arabicGames":"ألعاب تدعم العربية","arabicFilter":"عرض الألعاب التي تدعم اللغة العربية فقط","arabic":"العربية","clear":"مسح الفلاتر","reset":"عرض كل الألعاب","top":"العودة إلى الأعلى","close":"إغلاق","save":"إضافة إلى المفضلة","remove":"إزالة من المفضلة","view":"عرض التفاصيل","empty":"لا توجد ألعاب مطابقة لهذه الفلاتر.","noSaved":"اضغط على القلب على غلاف اللعبة لإضافتها إلى المفضلة.","storage":"ستُحفظ المفضلة خلال هذه الزيارة فقط.","games":"لعبة","game":"لعبة","genres":"أنواع","local":"للعب الجماعي المحلي","info":"تشير أيقونة اللاعبين إلى إمكانية اللعب معًا على نفس الجهاز. اختر لعبة لعرض التفاصيل. قد تختلف اللغات وأنماط اللعب حسب الإصدار."},"notes":{"Two players required":["Deux joueurs obligatoires","تتطلب اللعبة لاعبين اثنين"],"Duo mode · take turns as Jodie and Aiden":["Mode Duo · jouez à tour de rôle avec Jodie et Aiden","طور الثنائي · تناوبا على اللعب بشخصيتي جودي وآيدن"],"Versus minigames only":["Mini-jeux en duel uniquement","الألعاب المصغّرة التنافسية فقط"],"Shared screen":["Sur le même écran","شاشة مشتركة"],"Dynamic split-screen":["Écran scindé dynamique","شاشة تنقسم تلقائيًا حسب حركة اللاعبين"],"Story mode":["Mode Histoire","طور القصة"],"Two players":["Deux joueurs","لاعبان"],"Use a Stone Sellsword at a sanctuary":["Utilisez l’objet « Stone Sellsword » dans un sanctuaire","استخدم حجر المرتزق (Stone Sellsword) في أحد المعابد"],"Two players on PS4":["Deux joueurs sur PS4","لاعبان على PS4"],"Local matches only":["Parties locales uniquement","مباريات محلية فقط"],"Zombies and local matches":["Mode Zombies et parties locales","طور الزومبي والمباريات المحلية"],"Extinction and local matches":["Mode Extinction et parties locales","طور الانقراض (Extinction) والمباريات المحلية"],"Exo Survival and local matches":["Mode Survie Exo et parties locales","طور البقاء (Exo Survival) والمباريات المحلية"],"Campaign and Zombies":["Campagne et mode Zombies","طور الحملة وطور الزومبي"],"Nazi Zombies and local matches":["Mode Zombies nazis et parties locales","طور الزومبي النازي والمباريات المحلية"],"Zombies and local matches require the updated modes":["Mettez à jour les modes de jeu pour accéder au mode Zombies et aux parties locales","حدّث أطوار اللعب لتتمكن من لعب طور الزومبي والمباريات المحلية"],"Local matches with multiplayer content installed":["Parties locales après installation du contenu multijoueur","مباريات محلية بعد تثبيت محتوى اللعب الجماعي"],"Expedition missions only":["Missions d’expédition uniquement","مهام الاستكشاف (Expedition) فقط"],"Arcade mode":["Mode Arcade","طور الأركيد"],"Two players in a local session":["Deux joueurs en session locale","لاعبان في جلسة محلية"],"Campaign":["Campagne","طور الحملة"],"Two-player campaign and Raid mode":["Campagne à deux et mode Raid","حملة للاعبين وطور الغارة (Raid)"],"Movie Night · pass one controller":["Soirée ciné · passez-vous la manette","طور ليلة السينما (Movie Night) · تناوبوا على استخدام يد تحكم واحدة"],"Couch Co-op · pass one controller":["Coop locale · passez-vous la manette","لعب تعاوني محلي · تناوبوا على استخدام يد تحكم واحدة"],"Shared screen · requires the co-op update":["Même écran · mise à jour du mode coop requise","شاشة مشتركة · يتطلب تحديث اللعب التعاوني"],"Chaos Mode only · requires the mode update":["Mode Chaos uniquement · mise à jour de ce mode requise","طور الفوضى فقط · يتطلب تحديث هذا الطور"],"Pass N. Play · take turns on one controller":["Pass N. Play · jouez à tour de rôle avec une seule manette","طور Pass N. Play · تناوبوا على استخدام يد تحكم واحدة"],"Shared adventures and split-screen races":["Aventures à plusieurs et courses en écran scindé","مغامرات مشتركة وسباقات بشاشة منقسمة"],"Built-in levels":["Niveaux inclus dans le jeu","المراحل المرفقة باللعبة"],"Shared story co-op with Tails or split-screen competition":["Histoire en coop avec Tails sur le même écran ou compétition en écran scindé","لعب تعاوني مع تيلز في طور القصة على شاشة مشتركة أو منافسة بشاشة منقسمة"],"Horde mode only":["Mode Horde uniquement","طور الحشود (Horde) فقط"],"Selected party games":["Certains jeux de groupe","بعض الألعاب الجماعية"],"Requires a port with multi-controller support":["Le portage doit prendre en charge plusieurs manettes","يتطلب نسخة منقولة تدعم أكثر من يد تحكم"],"Party mode uses one controller in turns":["Mode Fête · jouez à tour de rôle avec une seule manette","في طور الحفلة، يتناوب اللاعبون على استخدام يد تحكم واحدة"],"Local Arcade":["Mode Arcade en local","طور الأركيد المحلي"],"Split-screen career or races":["Carrière ou courses en écran scindé","طور المسيرة أو السباقات بشاشة منقسمة"],"Split-screen races only":["Courses en écran scindé uniquement","سباقات بشاشة منقسمة فقط"],"Local races":["Courses en local","سباقات محلية"],"Team up in World Tour":["Faites équipe en mode Tour du monde","شكّلوا فريقًا في طور الجولة العالمية"],"Two-player story mode":["Mode Histoire à deux","طور القصة للاعبين"],"Local team racing":["Courses par équipes en local","سباقات فرق محلية"],"Double Driver co-op or split-screen racing":["Coop en mode Double Driver ou courses en écran scindé","لعب تعاوني في طور Double Driver أو سباقات بشاشة منقسمة"],"Team races":["Courses par équipes","سباقات فرق"],"Tandem bike lets two players control one bike":["En tandem, deux joueurs pilotent la même moto","يتيح طور الدراجة الثنائية للاعبين التحكّم بدراجة واحدة"],"Split-screen races":["Courses en écran scindé","سباقات بشاشة منقسمة"],"Local battles only":["Combats en local uniquement","معارك محلية فقط"],"Local Kick Off · same team or opponents":["Coup d’envoi en local · dans la même équipe ou face à face","طور ضربة البداية محليًا · في فريق واحد أو ضد بعضكم"],"Kick Off on the same side":["Coup d’envoi dans la même équipe","طور ضربة البداية ضمن فريق واحد"],"Local Kick Off depends on this edition":["La disponibilité du mode Coup d’envoi en local dépend de l’édition","يتوقف توفر طور ضربة البداية محليًا على إصدار اللعبة"],"Waves mode":["Mode Vagues","طور الموجات"],"Co-op in The Punisher only":["Coop uniquement dans The Punisher","اللعب التعاوني متاح فقط في لعبة The Punisher"],"Local battles":["Combats en local","معارك محلية"],"Play Now on the same side":["Jouer maintenant · dans la même équipe","طور «العب الآن» ضمن فريق واحد"],"Local team matches":["Matchs par équipes en local","مباريات فرق محلية"],"Local exhibition · same team or opponents":["Match amical en local · dans la même équipe ou face à face","مباراة ودية محلية · في فريق واحد أو ضد بعضكم"],"Local exhibition matches":["Matchs amicaux en local","مباريات ودية محلية"],"Local exhibition on the same team":["Match amical en local dans la même équipe","مباراة ودية محلية ضمن فريق واحد"],"Offline exhibition with bots or local opponents":["Match amical hors ligne contre l’ordinateur ou des joueurs sur la même console","مباراة ودية دون إنترنت ضد الكمبيوتر أو لاعبين على الجهاز نفسه"],"Team matches":["Matchs par équipes","مباريات فرق"],"Local doubles":["Double en local","مباريات زوجية محلية"],"Local competitive modes":["Modes compétitifs en local","أطوار تنافسية محلية"],"Offline exhibition doubles":["Match amical en double hors ligne","مباراة ودية زوجية دون إنترنت"],"Local matches, including tag teams":["Matchs en local, y compris par équipes","مباريات محلية تشمل نزالات الفرق بالتناوب"],"Local tag team matches":["Matchs par équipes en local","نزالات فرق محلية بالتناوب"],"Up to four local players":["Jusqu’à quatre joueurs en local","حتى أربعة لاعبين على الجهاز نفسه"],"Local survival":["Mode Survie en local","طور البقاء المحلي"],"Co-op and versus":["Coop et affrontement","لعب تعاوني وتنافسي"],"Hotseat · take turns on one controller":["Hotseat · jouez à tour de rôle avec une seule manette","طور Hotseat · تناوبوا على استخدام يد تحكم واحدة"],"Requires the 1.5 update or later":["Mise à jour 1.5 ou ultérieure requise","يتطلب التحديث 1.5 أو إصدارًا أحدث"],"Minigames only":["Mini-jeux uniquement","الألعاب المصغّرة فقط"],"Team play against bots":["En équipe contre l’ordinateur","اللعب كفريق ضد الكمبيوتر"],"Requires the Frantics companion app on each player’s phone":["Chaque joueur doit installer l’application Frantics sur son téléphone","يجب على كل لاعب تثبيت تطبيق Frantics على هاتفه"],"Quest co-op and versus":["Mode Quête en coop et mode Versus","لعب تعاوني في طور المهام وطور المواجهة التنافسي"]}};
+const locale=get('locale'),localeKey='gamestop02-ps4-language';
+let lang,labels,temporary=false;
+function preferredLanguage(){
+ let chosen;
+ try{chosen=localStorage.getItem(localeKey)}catch{}
+ const candidates=[location.hash.slice(1),chosen,...(navigator.languages||[navigator.language]),'en'];
+ return candidates.map(x=>(x||'').split('-')[0].toLowerCase()).find(x=>['en','fr','ar'].includes(x))
+}
+function translated(table,text){return !text||lang==='en'?text:words[table][text][lang==='fr'?0:1]}
+function gameCount(n){
+ if(lang==='ar'){
+  if(n===1)return 'لعبة واحدة';
+  if(n===2)return 'لعبتان';
+  if(n%100>=3&&n%100<=10)return n+' ألعاب'
+ }
+ return n+' '+(n===1?labels.game:labels.games)
+}
+const images=new Map(),waiting=new Map(),requested=new Set();
+const groups=new Map(),hearts=new Map();
+const storeKey='gamestop02-'+platform.toLowerCase()+'-saved';
+// Added covers live in additions.js, keeping all original cover pack indexes stable.
+for(const item of (Array.isArray(window.catalogueAdditions)?window.catalogueAdditions:[])){
+ if(item?.platform!==platform||!item.name?.trim()||!Object.hasOwn(words.genres,item.genre))continue;
+ const name=item.name.trim(),id=normalize(name);
+ if(!id||games.some(g=>normalize(g.name)===id))continue;
+ if(!/^data:image\/webp;base64,[a-z0-9+/]+=*$/i.test(item.cover))continue;
+ const disks=(Array.isArray(item.disks)?item.disks:[]).map(String).filter(d=>Object.hasOwn(colors,d));
+ const modes=['M','MC','MS','MCS'].includes(item.modes)?item.modes:'';
+ images.set(games.length,item.cover);
+ games.push({name,genre:item.genre,disks,modes,arabic:item.arabic===true,aliases:String(item.aliases||''),detail:'',key:'added-'+id})
+}
+const saved=new Set();
+try{const list=JSON.parse(localStorage.getItem(storeKey)||'[]');for(const g of games)if(list.includes(g.key))saved.add(g.key)}catch{}
+function make(type,cls,txt){const n=document.createElement(type);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function normalize(s){return s.toLowerCase().normalize('NFD')
+ .replace(/[\u0300-\u036f’'\u0640\u064b-\u065f\u0670]/g,'')
+ .replace(/ٱ/g,'ا').replace(/ى/g,'ي').replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)&15)
+ .replace(/[^a-z0-9\u0621-\u064a]+/g,' ').trim()}
+function loadCovers(start,covers){
+ covers.forEach((s,k)=>{const i=start+k;images.set(i,'data:image/webp;base64,'+s);for(const img of waiting.get(i)||[])img.src=images.get(i);waiting.delete(i)})
+}
+function request(img){
+ const i=Number(img.dataset.id);
+ if(images.has(i)){img.src=images.get(i);return}
+ if(!waiting.has(i))waiting.set(i,new Set());
+ waiting.get(i).add(img);
+ const k=Math.floor(i/batch);
+ if(requested.has(k))return;
+ requested.add(k);
+ const script=make('script');script.src='assets/ps5-covers-'+String(k).padStart(2,'0')+'.js';
+ script.onerror=()=>{requested.delete(k);for(const nodes of waiting.values())for(const node of nodes)node.alt=games[node.dataset.id].name};
+ document.head.append(script)
+}
+const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);request(e.target)}},{rootMargin:'320px'}) : null;
+function photo(i,urgent=false){const img=make('img');img.dataset.id=i;img.alt='';img.decoding='async';
+ img.onload=()=>{
+  const frame=img.parentElement;
+  if(frame?.classList.contains('art')&&img.naturalHeight!==img.naturalWidth){
+   frame.classList.add('fitted');frame.style.backgroundImage='url("'+img.src+'")'
+  }
+ };
+ if(urgent||!observer)request(img);else observer.observe(img);
+ return img}
+function flags(g){const row=make('span','flagrow');for(const d of g.disks){const b=make('span','tag',labels.disk+' '+d);b.style.backgroundColor=colors[d];row.append(b)}
+ if(g.arabic)row.append(make('span','language',labels.arabic));return row}
+function icon(id){return '<svg aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function updateSaved(g){const state=saved.has(g.key),h=hearts.get(g.key);h.setAttribute('aria-pressed',state);h.setAttribute('aria-label',(state?labels.remove:labels.save)+' · '+g.name)}
+function savedCount(){get('nSaved').textContent=saved.size;get('saved').setAttribute('aria-label',labels.saved+' ('+saved.size+')')}
+let current;
+function toggle(g){
+ if(saved.has(g.key))saved.delete(g.key);else saved.add(g.key);
+ try{localStorage.setItem(storeKey,JSON.stringify([...saved]))}catch{temporary=true;get('storage').textContent=labels.storage}
+ updateSaved(g);savedCount();if(current===g)keepLabel();if(active('saved'))filter()
+}
+function keepLabel(){get('keep').textContent=saved.has(current.key)?labels.remove:labels.save}
+function show(i){
+ const g=current=games[i],large=get('large');
+ large.classList.remove('fitted');large.style.backgroundImage='';large.replaceChildren(photo(i,true));
+ get('type').textContent=translated('genres',g.genre);get('title').textContent=g.name;
+ get('flags').replaceChildren(flags(g));
+ get('play').textContent=[...g.modes].map(k=>labels[k]).join(' · ');
+ get('notes').textContent=translated('notes',g.detail);
+ keepLabel();modal.showModal()
+}
+function active(id){return get(id).getAttribute('aria-pressed')==='true'}
+function matchGame(g,query){
+ return query.every(w=>{
+  if(w==='pes'||w==='بيس'){
+   if(w==='بيس'&&query.includes('ون'))return g.name.startsWith('One Piece');
+   return g.name.startsWith('Pro Evolution Soccer')||g.name.startsWith('eFootball')
+  }
+  return g.text.includes(w)
+ })
+}
+function filter(){
+ const query=normalize(field.value).split(' ').filter(Boolean),arabic=active('arabic'),onlySaved=active('saved');
+ let count=0;
+ for(const [name,group] of groups){
+  let n=0;
+  for(const g of group.items){
+   const yes=(!genre.value||name===genre.value)&&(!disk.value||g.disks.includes(disk.value))&&g.modes.includes(mode.value)&&(!arabic||g.arabic)&&(!onlySaved||saved.has(g.key))&&matchGame(g,query);
+   g.card.hidden=!yes;if(yes)n++;
+  }
+  group.el.hidden=n===0;group.count.textContent=n;count+=n;
+ }
+ get('clear').hidden=!(query.length||genre.value||disk.value||mode.value||arabic||onlySaved);
+ get('status').textContent=gameCount(count);
+ get('empty').hidden=count>0;get('emptyMessage').textContent=onlySaved&&!saved.size?labels.noSaved:labels.empty;
+ document.querySelector('.hero').hidden=!get('clear').hidden
+}
+function reset(){field.value=genre.value=disk.value=mode.value='';for(const id of ['arabic','saved'])get(id).setAttribute('aria-pressed','false');filter()}
+function setLanguage(value){
+ lang=value;labels=words[lang];
+ for(const b of locale.children)b.setAttribute('aria-pressed',b.dataset.lang===lang);
+ for(const a of document.querySelectorAll('[data-console]')){
+  if(a.dataset.console===platform)a.setAttribute('aria-current','page');
+  a.hash=lang
+ }
+ document.querySelector('.brand').hash=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.title='GameStop02 · '+platform+' · '+labels.heading;
+ for(const n of document.querySelectorAll('[data-label]'))n.textContent=labels[n.dataset.label];
+ for(const id of ['locale','search','pdf','genre','disk','mode','top','close'])get(id).setAttribute('aria-label',labels[id]);
+ get('pdf').title=labels.pdf;get('arabic').title=labels.arabicFilter;get('saved').title=labels.saved;
+ field.placeholder=labels.search;
+ for(const opt of genre.options)opt.textContent=opt.value?translated('genres',opt.value):labels.allGenres;
+ for(const opt of disk.options)opt.textContent=opt.value?labels.disk+' '+opt.value:labels.allDisks;
+ for(const opt of mode.options)opt.textContent=opt.value?labels[opt.value]:labels.allModes;
+ for(const b of get('fan').children)b.setAttribute('aria-label',labels.view+' · '+b.title);
+ get('stats').replaceChildren();
+ for(const [val,label] of [[games.length,labels.games],[games.filter(g=>g.arabic).length,lang==='ar'?'تدعم العربية':lang==='fr'?'en arabe':labels.arabic],[games.filter(g=>g.modes).length,labels.local]]){
+  const span=make('span');span.append(make('b',null,val),' '+label);get('stats').append(span)
+ }
+ for(const [name,group] of groups){
+  group.title.firstChild.nodeValue=translated('genres',name);
+  for(const g of group.items){
+   g.flags.replaceChildren(...flags(g).childNodes);
+   if(g.mp){g.mp.title=labels.M;g.mp.setAttribute('aria-label',labels.M)}
+   updateSaved(g)
+  }
+ }
+ savedCount();
+ get('totals').replaceChildren(make('bdi',null,'GameStop02 / '+platform),' · '+gameCount(games.length)+' · '+groups.size+' '+labels.genres);
+ if(temporary)get('storage').textContent=labels.storage;
+ filter()
+}
+function init(){
+ get('title').dir='auto';
+ get('systemName').textContent=is5?'PlayStation 5':'PlayStation 4';
+ disk.hidden=!Object.keys(colors).length;
+ const featured=is5?['Astro Bot','Phantom Blade Zero','Ghost of Yōtei']:['Cyberpunk 2077','God of War Ragnarök','Red Dead Redemption 2'];
+ for(const name of featured){
+  const i=games.findIndex(g=>g.name===name);if(i<0)continue;
+  const b=make('button');b.title=name;b.append(photo(i,true));b.onclick=()=>show(i);get('fan').append(b)
+ }
+ for(const d of Object.keys(colors))disk.add(new Option('Disk '+d,d));
+ games.forEach((g,i)=>{
+  if(!groups.has(g.genre)){
+   const el=make('section'),title=make('h2',null,g.genre),count=make('span'),grid=make('div','grid');
+   title.append(count);el.append(title,grid);get('library').append(el);genre.add(new Option(g.genre,g.genre));groups.set(g.genre,{el,title,count,grid,items:[]})
+  }
+  const group=groups.get(g.genre);group.items.push(g);
+  const card=g.card=make('article'),button=make('button','game'),art=make('span','art'),heart=make('button','heart');
+  art.append(photo(i));
+  if(g.modes){const mp=g.mp=make('span','players');mp.innerHTML=icon('person');mp.setAttribute('role','img');art.append(mp)}
+  g.flags=make('span','flagrow');
+  button.append(art,make('bdi','gameName',g.name),g.flags);button.onclick=()=>show(i);
+  heart.innerHTML=icon('heart');heart.onclick=()=>toggle(g);hearts.set(g.key,heart);
+  card.append(button,heart);group.grid.append(card);
+  g.text=normalize([g.name,g.genre,...words.genres[g.genre],g.aliases,g.name.startsWith('Pro Evolution Soccer')?'pes':'',g.name.includes('Grand Theft Auto')?'gta':'',g.name.includes('Call of Duty')?'cod':'',g.name.includes('Assassin')?'ac':'',g.name.includes('Need for Speed')?'nfs':''].join(' '))
+ });
+ for(const [name,url] of Object.entries(channels)){const a=make('a',null,name);a.href=url;get('channels').append(a);get('channels').hidden=false}
+ for(const id of ['saved','arabic'])get(id).onclick=()=>{get(id).setAttribute('aria-pressed',!active(id));filter();window.scrollTo(0,0)};
+ get('close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};
+ get('keep').onclick=()=>toggle(current);
+ get('top').onclick=()=>window.scrollTo(0,0);window.addEventListener('scroll',()=>get('top').hidden=window.scrollY<600,{passive:true});
+ field.oninput=filter;genre.onchange=disk.onchange=mode.onchange=filter;get('reset').onclick=get('clear').onclick=reset;
+ for(const b of locale.children)b.onclick=()=>{
+  setLanguage(b.dataset.lang);
+  try{localStorage.setItem(localeKey,lang)}catch{}
+  try{history.replaceState(null,'','#'+lang)}catch{location.hash=lang}
+ };
+ window.addEventListener('hashchange',()=>setLanguage(preferredLanguage()));
+ setLanguage(preferredLanguage());
+ if(['en','fr','ar'].includes(location.hash.slice(1)))try{localStorage.setItem(localeKey,lang)}catch{}
+}
+init();
+</script></body></html>
